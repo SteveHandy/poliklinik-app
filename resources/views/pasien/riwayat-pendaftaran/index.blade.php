@@ -78,7 +78,7 @@
                             </th>
 
                             <th class="px-6 py-4">
-                                Jadwal
+                                Tanggal Jadwal
                             </th>
 
                             <th class="px-6 py-4">
@@ -165,13 +165,14 @@
 
                                         <p class="font-medium text-slate-700">
 
-                                            {{ $riwayat->jadwalPeriksa?->hari ?? '-' }}
+                                            {{ $riwayat->tanggal_jadwal?->format('d/m/Y') ?? 'Tanggal belum tercatat' }}
 
                                         </p>
 
                                         @if ($riwayat->jadwalPeriksa)
                                             <p class="text-xs text-slate-400 mt-1">
 
+                                                {{ $riwayat->tanggal_jadwal?->locale('id')->translatedFormat('l') ?? $riwayat->jadwalPeriksa->hari }},
                                                 {{ \Carbon\Carbon::parse($riwayat->jadwalPeriksa->jam_mulai)->format('H:i') }}
 
                                                 -

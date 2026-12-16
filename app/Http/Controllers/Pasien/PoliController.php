@@ -102,6 +102,29 @@ class PoliController extends Controller
         }
 
 
+        // Tentukan tanggal praktik terdekat berdasarkan timezone aplikasi.
+        $daftarHari = [
+            'Minggu' => 0,
+            'Senin' => 1,
+            'Selasa' => 2,
+            'Rabu' => 3,
+            'Kamis' => 4,
+            'Jumat' => 5,
+            'Sabtu' => 6,
+        ];
+
+        $sekarang = now();
+        $selisihHari = ($daftarHari[$jadwal->hari] - $sekarang->dayOfWeek + 7) % 7;
+        $tanggalJadwal = $sekarang->copy()->addDays($selisihHari)->startOfDay();
+
+        // Jika praktik hari ini sudah berakhir, pilih jadwal minggu depan.
+        if ($selisihHari === 0 && $sekarang->gte(
+            $tanggalJadwal->copy()->setTimeFromTimeString($jadwal->jam_selesai)
+        )) {
+            $tanggalJadwal->addWeek();
+        }
+
+
         /*
         |--------------------------------------------------------------------------
         | Hitung nomor antrian
@@ -126,6 +149,7 @@ class PoliController extends Controller
         DaftarPoli::create([
             'id_pasien' => $userId,
             'id_jadwal' => $request->id_jadwal,
+            'tanggal_jadwal' => $tanggalJadwal->toDateString(),
             'keluhan' => $request->keluhan,
             'no_antrian' => $nomorAntrian,
         ]);

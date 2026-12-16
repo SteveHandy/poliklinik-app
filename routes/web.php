@@ -67,5 +67,6 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
-    Route::resource('riwayat-pendaftaran', RiwayatPendaftaranController::class);
+    Route::resource('riwayat-pendaftaran', RiwayatPendaftaranController::class)
+        ->only(['index', 'show']);
 });

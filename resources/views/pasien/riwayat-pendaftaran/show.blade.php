@@ -126,13 +126,19 @@
                                font-semibold
                                text-slate-400">
 
-                        Jadwal
+                        Tanggal Jadwal
 
                     </p>
 
                     <p class="text-sm font-semibold text-slate-800 mt-1">
 
-                        {{ $riwayat->jadwalPeriksa?->hari ?? '-' }}
+                        {{ $riwayat->tanggal_jadwal?->format('d/m/Y') ?? 'Tanggal belum tercatat' }}
+
+                    </p>
+
+                    <p class="text-sm text-slate-500 mt-1">
+
+                        {{ $riwayat->tanggal_jadwal?->locale('id')->translatedFormat('l') ?? $riwayat->jadwalPeriksa?->hari ?? '-' }}
 
                         @if ($riwayat->jadwalPeriksa)
                             ,
