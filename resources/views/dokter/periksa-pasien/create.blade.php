@@ -222,16 +222,18 @@
                             -- Pilih Obat --
                         </option>
 
-                        @foreach ($obats as $obat)
+                        @forelse ($obats as $obat)
                             <option value="{{ $obat->id }}" data-nama="{{ $obat->nama_obat }}"
                                 data-kemasan="{{ $obat->kemasan }}" data-harga="{{ $obat->harga }}">
 
                                 {{ $obat->nama_obat }}
                                 - {{ $obat->kemasan }}
-                                - Rp {{ number_format($obat->harga, 0, ',', '.') }}
+                                - Rp {{ number_format($obat->harga, 0, ',', '.') }} (Stok: {{ $obat->stok }})
 
                             </option>
-                        @endforeach
+                        @empty
+                            <option disabled>Stok obat habis atau belum diisi admin.</option>
+                        @endforelse
 
                     </select>
 
@@ -439,6 +441,12 @@
             |--------------------------------------------------------------------------
             */
 
+            function escapeHtml(value) {
+                const span = document.createElement('span');
+                span.textContent = value ?? '';
+                return span.innerHTML;
+            }
+
             function formatRupiah(value) {
 
                 return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
@@ -542,7 +550,7 @@
 
                         <span>
 
-                            ${obat.nama}
+                            ${escapeHtml(obat.nama)}
 
                             <span class="text-indigo-400">
 

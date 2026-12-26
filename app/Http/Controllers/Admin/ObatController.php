@@ -33,13 +33,15 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|integer',
+            'harga' => 'required|integer|min:0|max:2147483647',
+            'stok' => 'required|integer|min:0|max:2147483647',
         ]);
 
         Obat::create([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
             'harga' => $request->harga,
+            'stok' => $request->stok,
         ]);
 
         return redirect()->route('obat.index')->with('success', 'Data Obat berhasil di Tambah')->with('type', 'success');
@@ -61,13 +63,15 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|integer',
+            'harga' => 'required|integer|min:0|max:2147483647',
+            'stok' => 'required|integer|min:0|max:2147483647',
         ]);
 
         $updateData = [
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
             'harga' => $request->harga,
+            'stok' => $request->stok,
         ];
 
         $obat->update($updateData);

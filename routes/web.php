@@ -2,10 +2,12 @@
 
 
 use App\Http\Controllers\Admin\AdminPoliController;
+use App\Http\Controllers\Admin\DataExportController;
 use App\Http\Controllers\Admin\DokterController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Admin\PasienController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
@@ -26,14 +28,26 @@ Route::get('/register', [AuthController::class, 'showRegister']);
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Profil akun bersama untuk admin, dokter, dan pasien.
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+});
+
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
     Route::resource('polis', AdminPoliController::class);
+    Route::get('/dokter/export/excel', [DataExportController::class, 'dokterExcel'])->name('dokter.export.excel');
+    Route::get('/dokter/export/pdf', [DataExportController::class, 'dokterPdf'])->name('dokter.export.pdf');
     Route::resource('dokter', DokterController::class);
+    Route::get('/pasien/export/excel', [DataExportController::class, 'pasienExcel'])->name('pasien.export.excel');
+    Route::get('/pasien/export/pdf', [DataExportController::class, 'pasienPdf'])->name('pasien.export.pdf');
     Route::resource('pasien', PasienController::class);
+    Route::get('/obat/export/excel', [DataExportController::class, 'obatExcel'])->name('obat.export.excel');
+    Route::get('/obat/export/pdf', [DataExportController::class, 'obatPdf'])->name('obat.export.pdf');
     Route::resource('obat', ObatController::class);
 });
 

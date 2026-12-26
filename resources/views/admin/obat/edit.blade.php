@@ -61,18 +61,34 @@
                         <label class="block text-sm font-semibold text-slate-700 mb-1">
                             Harga <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" name="harga" value="{{ old('harga', $obat->harga) }}"
+                        <input type="number" name="harga" min="0" step="1" value="{{ old('harga', $obat->harga) }}"
                             placeholder="Masukkan harga..."
                             class="w-full px-4 py-2 rounded-lg border-2 border-slate-300 
                                    focus:border-primary focus:outline-none
                                    @error('harga') border-red-500 @enderror"
                             required>
-                        @error('kemasan')
+                        @error('harga')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    {{-- Buttons --}}
+                    {{-- Stok --}}
+                    <div>
+                        <label for="stok" class="block text-sm font-semibold text-slate-700 mb-1">
+                            Stok <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="stok" name="stok" value="{{ old('stok', $obat->stok) }}"
+                            min="0" max="2147483647" step="1" required
+                            class="w-full border-2 rounded-lg p-2 focus:border-primary focus:outline-none
+                                @error('stok') border-red-500 @enderror">
+                        @error('stok')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                </div>
+
+                {{-- Buttons --}}
                     <div class="flex gap-3">
                         <button type="submit"
                             class="px-6 py-2.5 rounded-lg bg-primary hover:bg-primary/90 
